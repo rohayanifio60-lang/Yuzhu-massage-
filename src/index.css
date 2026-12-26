@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-botanical: #14533D;
+  --color-botanical-dark: #0F3E2E;
+  --color-botanical-soft: #E9F0EC;
+  --color-canvas: #F6F8F7;
+  --color-border-soft: #DFE7E3;
+  --color-ink: #12201B;
+  --color-ink-muted: #4C6058;
+  --color-whatsapp: #168A47;
+  --color-whatsapp-hover: #12743B;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-nav-offset {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-fade {
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheet-up,
+  .animate-modal-fade {
+    animation: none;
+  }
+}

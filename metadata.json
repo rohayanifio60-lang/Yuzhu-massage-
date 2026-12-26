@@ -1,0 +1,6 @@
+{
+  "name": "Yuzhu massage",
+  "description": "Layanan pijat panggilan profesional 24 jam di seluruh wilayah DKI Jakarta dengan pemesanan langsung melalui WhatsApp resmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
