@@ -3,7 +3,7 @@
 Website profil dan pemesanan layanan pijat panggilan 24 jam bergaya aplikasi Android yang modern, cepat, dan responsif untuk seluruh wilayah DKI Jakarta.
 
 - **Brand**: Yuzhu massage
-- **Domain Kustom**: `yuzhumassage.my.id`
+- **Domain Kustom**: `www.yuzhumassage.my.id` (otomatis menerima redirect dari `yuzhumassage.my.id`)
 - **WhatsApp Resmi**: `081401610376` (`6281401610376`)
 - **Jam Layanan**: Buka Setiap Hari · 24 Jam
 
@@ -26,12 +26,13 @@ npm test
 npm run build
 ```
 
-## Deploy ke GitHub Pages
+## Deploy ke GitHub Pages (Penting!)
 
-1. Dorong perubahan ke branch `main`.
-2. Aktifkan **GitHub Pages** dengan sumber **GitHub Actions** di pengaturan repositori.
-3. Workflow `.github/workflows/deploy-pages.yml` akan otomatis membuild aplikasi dan menyalin aset gambar beserta file `CNAME` (`yuzhumassage.my.id`) ke folder `dist/`.
-4. Atur DNS domain `yuzhumassage.my.id` (A record ke IP GitHub Pages: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) di penyedia domain Anda.
+1. Buka **Settings → Pages** di repositori GitHub Anda.
+2. Pada bagian **Build and deployment → Source**, ubah dari **Deploy from a branch** menjadi **GitHub Actions**.
+   *(Jika masih "Deploy from a branch", GitHub akan menimpa hasil build dengan file sumber mentah `/src/main.tsx` sehingga halaman tampil kosong.)*
+3. Dorong perubahan ke branch `main`. Workflow `.github/workflows/deploy-pages.yml` akan otomatis menjalankan test, build ke folder `dist/`, memvalidasi aset & `CNAME`, lalu mempublikasikannya.
+4. Pastikan **Custom domain** di Settings → Pages terisi `www.yuzhumassage.my.id` (sesuai isi `CNAME` dan `public/CNAME`).
 
 ## Struktur Proyek
 

@@ -11,8 +11,8 @@ import type {
 export const BUSINESS = {
   name: 'Yuzhu massage',
   headerName: 'Yuzhu massage',
-  domain: 'yuzhumassage.my.id',
-  canonicalUrl: 'https://yuzhumassage.my.id/',
+  domain: 'www.yuzhumassage.my.id',
+  canonicalUrl: 'https://www.yuzhumassage.my.id/',
   whatsappDisplay: '081401610376',
   whatsappInternational: '6281401610376',
   hoursLabel: 'Buka Setiap Hari · 24 Jam',

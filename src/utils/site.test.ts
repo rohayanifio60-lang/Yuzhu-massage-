@@ -91,8 +91,13 @@ test('seluruh file gambar yang direferensikan dan og-hero tersedia di disk', () 
 
   assert.ok(fs.existsSync(path.resolve(projectRoot, 'public/og-hero.jpg')));
   assert.ok(fs.existsSync(path.resolve(projectRoot, 'public/CNAME')));
+  assert.ok(fs.existsSync(path.resolve(projectRoot, 'CNAME')));
   assert.equal(
     fs.readFileSync(path.resolve(projectRoot, 'public/CNAME'), 'utf8').trim(),
+    BUSINESS.domain,
+  );
+  assert.equal(
+    fs.readFileSync(path.resolve(projectRoot, 'CNAME'), 'utf8').trim(),
     BUSINESS.domain,
   );
 });

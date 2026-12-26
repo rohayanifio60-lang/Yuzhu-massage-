@@ -10,7 +10,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Salin aset gambar src/assets dan file CNAME ke dist/ agar tautan relatif dan domain kustom GitHub Pages berfungsi utuh.
+      // Salin aset gambar src/assets dan file CNAME ke dist/, serta hindari menyalin lampiran chat internal.
       {
         name: 'copy-static-assets-and-cname',
         apply: 'build',
@@ -28,6 +28,10 @@ export default defineConfig(() => {
           const cnameDest = path.resolve(distDir, 'CNAME');
           if (fs.existsSync(distDir) && fs.existsSync(cnameSource)) {
             fs.copyFileSync(cnameSource, cnameDest);
+          }
+          const internalAttachments = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(internalAttachments)) {
+            fs.rmSync(internalAttachments, { recursive: true, force: true });
           }
         },
       },

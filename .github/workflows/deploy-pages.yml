@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Checkout repositori
         uses: actions/checkout@v4
+
+      - name: Konfigurasi GitHub Pages
+        uses: actions/configure-pages@v5
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -34,6 +37,15 @@ jobs:
 
       - name: Build aplikasi
         run: npm run build
+
+      - name: Validasi hasil build dist
+        run: |
+          test -f dist/index.html
+          test -f dist/CNAME
+          test -f dist/og-hero.jpg
+          test -d dist/src/assets/images
+          ! grep -q "/src/main.tsx" dist/index.html
+          grep -q "\./assets/" dist/index.html
 
       - name: Unggah artefak Pages
         uses: actions/upload-pages-artifact@v3
