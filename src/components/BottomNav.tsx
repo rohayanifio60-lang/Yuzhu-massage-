@@ -1,4 +1,4 @@
-import { BookOpen, Home, Sparkles } from 'lucide-react';
+import { BookOpen, Flower2, Home } from 'lucide-react';
 import { buildGeneralWhatsappMessage, buildWhatsappUrl } from '../utils/whatsapp';
 import type { NavTabId } from '../types';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -18,7 +18,7 @@ export function BottomNav({ activeTab, onNavigate }: BottomNavProps) {
     icon: typeof Home;
   }> = [
     { id: 'beranda', label: 'Beranda', href: '#beranda', icon: Home },
-    { id: 'layanan', label: 'Layanan', href: '#layanan', icon: Sparkles },
+    { id: 'layanan', label: 'Layanan', href: '#layanan', icon: Flower2 },
     { id: 'artikel', label: 'Artikel', href: '#artikel', icon: BookOpen },
   ];
 
